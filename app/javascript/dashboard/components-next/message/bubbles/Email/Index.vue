@@ -47,6 +47,12 @@ const originalEmailHtml = computed(
     originalEmailText.value
 );
 
+// StationX: an HTML email brings its own light-theme colours (e.g. #444 text). Dark mode draws it on a light
+// "paper" panel so it stays readable (Alan 2026-11-28: 1.5:1 contrast on the dark bubble). Decision D1, 2026-11-30.
+const hasHtmlEmail = computed(
+  () => !!contentAttributes?.value?.email?.htmlContent?.full
+);
+
 const hasEmailContent = computed(() => {
   return (
     contentAttributes?.value?.email?.textContent?.full ||
@@ -148,7 +154,7 @@ const handleSeeOriginal = () => {
           class="text-n-slate-12"
           :content="messageContent"
         />
-        <template v-else>
+        <div v-else :class="{ 'letter-paper': hasHtmlEmail }">
           <Letter
             v-if="showQuotedMessage"
             :key="`letter-quoted-${translationKeySuffix}`"
@@ -173,7 +179,7 @@ const handleSeeOriginal = () => {
             ]"
             :text="textToShow"
           />
-        </template>
+        </div>
         <button
           v-if="hasQuotedMessage"
           class="text-n-slate-11 px-1 leading-none text-sm bg-n-alpha-black2 text-center flex items-center gap-1 mt-2"
@@ -231,5 +237,28 @@ const handleSeeOriginal = () => {
 // In RTL apps this forces email content LTR regardless of actual text.
 [dir='rtl'] .letter-render [dir='ltr'] {
   direction: inherit;
+}
+
+// StationX (decision D1): in dark mode, an HTML email sits on a light panel with the light theme's slate scale and
+// prose colours, so both the email's own colours and our default text are dark-on-light.
+.dark .letter-paper {
+  color-scheme: light;
+  --slate-1: 252 252 253;
+  --slate-2: 249 249 251;
+  --slate-3: 240 240 243;
+  --slate-4: 232 232 236;
+  --slate-5: 224 225 230;
+  --slate-6: 217 217 224;
+  --slate-7: 205 206 214;
+  --slate-8: 185 187 198;
+  --slate-9: 139 141 152;
+  --slate-10: 128 131 141;
+  --slate-11: 96 100 108;
+  --slate-12: 28 32 36;
+  --alpha-3: 255, 255, 255, 0.96;
+  --black-alpha-1: 0, 0, 0, 0.12;
+  background-color: rgb(255 255 255);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
 }
 </style>
