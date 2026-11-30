@@ -395,18 +395,38 @@ vulnerabilities:
       - "pkg:gem/activestorage@7.2.3.1"
     expired_at: 2026-12-31
     statement: CRITICAL; needs the ImageMagick analyzer, which only runs with variant_processor :mini_magick (ours is :vips)
+  - id: CVE-2026-122006
+    purls:
+      - "pkg:gem/activestorage@7.2.3.1"
+    expired_at: 2026-12-31
+    statement: same advisory as GHSA-f3w6-w445-fwh9 (CVE id assigned Nov 2026); CRITICAL; needs the ImageMagick analyzer, which only runs with variant_processor :mini_magick (ours is :vips)
   - id: GHSA-v924-7rp8-4mxh
     purls:
       - "pkg:gem/activestorage@7.2.3.1"
     expired_at: 2026-12-31
     statement: HIGH; needs ffmpeg/ffprobe (not installed) or ImageMagick processing (not used); previewers are disabled
+  - id: CVE-2026-126186
+    purls:
+      - "pkg:gem/activestorage@7.2.3.1"
+    expired_at: 2026-12-31
+    statement: same advisory as GHSA-v924-7rp8-4mxh (CVE id assigned Nov 2026); HIGH; needs ffmpeg/ffprobe (not installed) or ImageMagick processing (not used); previewers are disabled
   - id: GHSA-wm3x-v3qw-4jh3
     purls:
       - "pkg:gem/actionpack@7.2.3.1"
     expired_at: 2026-12-31
     statement: HIGH; the 3 each_key calls in app/ are on plain hashes, not Parameters, so nothing reaches mass assignment
+  - id: CVE-2026-126081
+    purls:
+      - "pkg:gem/actionpack@7.2.3.1"
+    expired_at: 2026-12-31
+    statement: same advisory as GHSA-wm3x-v3qw-4jh3 (CVE id assigned Nov 2026); HIGH; the 3 each_key calls in app/ are on plain hashes, not Parameters, so nothing reaches mass assignment
   - id: GHSA-8474-xrp6-wh69
     purls:
       - "pkg:gem/activesupport@7.2.3.1"
     expired_at: 2026-12-31
     statement: HIGH; DoS via Action Cable channel names, still reachable (upstream says so); accepted until Rails 8
+  - id: CVE-2026-126080
+    purls:
+      - "pkg:gem/activesupport@7.2.3.1"
+    expired_at: 2026-12-31
+    statement: same advisory as GHSA-8474-xrp6-wh69 (CVE id assigned Nov 2026); HIGH; DoS via Action Cable channel names, still reachable (upstream says so); accepted until Rails 8
