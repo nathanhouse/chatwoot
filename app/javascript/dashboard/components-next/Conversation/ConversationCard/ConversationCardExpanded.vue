@@ -74,7 +74,7 @@ const selectedModel = computed({
   <div
     class="conversation relative cursor-pointer group grid gap-4 items-center px-3 h-12 border-b border-n-slate-3 hover:border-n-surface-1 hover:z-[1] before:content-[none] before:absolute before:-top-px before:inset-x-0 before:h-px before:bg-n-surface-1 before:pointer-events-none hover:before:content-['']"
     :class="{
-      'active animate-card-select !bg-n-blue-4 shadow-[inset_0.1875rem_0_0_0_theme(colors.n.brand)] !border-n-surface-1':
+      'active animate-card-select !bg-n-blue-4 dark:!bg-n-slate-4 shadow-[inset_0.1875rem_0_0_0_theme(colors.n.brand)] !border-n-surface-1':
         isActiveChat,
       'selected bg-n-slate-2 dark:bg-n-slate-3 !border-n-surface-1': selected,
       'hover:bg-n-alpha-1': !isActiveChat && !selected,

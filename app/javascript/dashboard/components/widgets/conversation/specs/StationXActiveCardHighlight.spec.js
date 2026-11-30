@@ -4,8 +4,10 @@ import { shallowMount } from '@vue/test-utils';
 import ConversationCardExpanded from 'dashboard/components-next/Conversation/ConversationCard/ConversationCardExpanded.vue';
 import ConversationCard from '../ConversationCard.vue';
 
+// Dark mode: the same grey as the message box (bg-n-slate-4), Robert via Nathan 2026-11-30 (decision D2).
 const HIGHLIGHT = [
   '!bg-n-blue-4',
+  'dark:!bg-n-slate-4',
   'shadow-[inset_0.1875rem_0_0_0_theme(colors.n.brand)]',
 ];
 const UPSTREAM_FAINT_GREY = ['bg-n-background', 'bg-n-alpha-1'];
