@@ -1,4 +1,5 @@
 import { CONVERSATION_PRIORITY_ORDER } from 'shared/constants/messages';
+import { getTriageScore } from 'dashboard/helper/stationxTriageScore';
 
 export const findPendingMessageIndex = (chat, message) => {
   const { echo_id: tempMessageId } = message;
@@ -118,6 +119,9 @@ const SORT_OPTIONS = {
   waiting_since_desc: ['sortOnWaitingSince', 'desc'],
   priority_desc_created_at_asc: ['sortOnPriorityCreatedAt', 'desc'],
   unread: ['sortOnUnread', 'desc'],
+  // StationX: triage score.
+  triage_score_desc: ['sortOnTriageScore', 'desc'],
+  triage_score_asc: ['sortOnTriageScore', 'asc'],
 };
 const sortAscending = (valueA, valueB) => valueA - valueB;
 const sortDescending = (valueA, valueB) => valueB - valueA;
@@ -169,6 +173,22 @@ const sortConfig = {
     if (unreadCountDiff !== 0) return unreadCountDiff;
 
     return (b.last_activity_at || 0) - (a.last_activity_at || 0);
+  },
+
+  // StationX: same order as SortHandler#sort_on_triage_score — unscored last in BOTH directions,
+  // then newest activity, then newest id.
+  sortOnTriageScore: (a, b, sortDirection) => {
+    const scoreA = getTriageScore(a);
+    const scoreB = getTriageScore(b);
+    if (scoreA !== scoreB) {
+      if (scoreA === null) return 1;
+      if (scoreB === null) return -1;
+      return getSortOrderFunction(sortDirection)(scoreA, scoreB);
+    }
+    return (
+      sortDescending(a.last_activity_at || 0, b.last_activity_at || 0) ||
+      sortDescending(a.id, b.id)
+    );
   },
 };
 

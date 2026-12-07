@@ -102,6 +102,15 @@ const chatSortOptions = computed(() => [
     label: t('CHAT_LIST.SORT_ORDER_ITEMS.waiting_since_desc.TEXT'),
     value: 'waiting_since_desc',
   },
+  // StationX: HAL's triage score (Nathan 2026-12-07).
+  {
+    label: t('CHAT_LIST.SORT_ORDER_ITEMS.triage_score_desc.TEXT'),
+    value: 'triage_score_desc',
+  },
+  {
+    label: t('CHAT_LIST.SORT_ORDER_ITEMS.triage_score_asc.TEXT'),
+    value: 'triage_score_asc',
+  },
 ]);
 
 const activeChatStatusLabel = computed(

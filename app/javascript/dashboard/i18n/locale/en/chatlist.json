@@ -81,8 +81,15 @@
       },
       "unread": {
         "TEXT": "Unread Count: Highest first"
+      },
+      "triage_score_desc": {
+        "TEXT": "Score: Highest first"
+      },
+      "triage_score_asc": {
+        "TEXT": "Score: Lowest first"
       }
     },
+    "TRIAGE_SCORE_TOOLTIP": "Triage score",
     "ATTACHMENTS": {
       "image": {
         "CONTENT": "Picture message"

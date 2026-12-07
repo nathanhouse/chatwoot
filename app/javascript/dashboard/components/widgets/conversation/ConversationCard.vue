@@ -8,6 +8,8 @@ import InboxName from '../InboxName.vue';
 import TimeAgo from 'dashboard/components/ui/TimeAgo.vue';
 import CardLabels from './conversationCardComponents/CardLabels.vue';
 import CardPriorityIcon from 'dashboard/components-next/Conversation/ConversationCard/CardPriorityIcon.vue';
+import StationXTriageScore from 'dashboard/components-next/Conversation/ConversationCard/StationXTriageScore.vue';
+import { getTriageScore } from 'dashboard/helper/stationxTriageScore';
 import UnreadBadge from 'dashboard/components-next/Conversation/ConversationCard/UnreadBadge.vue';
 import SLACardLabel from './components/SLACardLabel.vue';
 import VoiceCallStatus from './VoiceCallStatus.vue';
@@ -54,7 +56,8 @@ const showMetaSection = computed(() => {
   return (
     props.showInboxName ||
     (props.showAssignee && props.assignee.name) ||
-    props.chat.priority
+    props.chat.priority ||
+    getTriageScore(props.chat) !== null // StationX: the score sits in this row
   );
 });
 
@@ -174,10 +177,14 @@ watch(
             />
             <span class="truncate">{{ assignee.name }}</span>
           </span>
-          <CardPriorityIcon
-            :priority="chat.priority"
-            class="flex-shrink-0 !size-3.5"
-          />
+          <!-- StationX: triage score next to the priority icon -->
+          <span class="inline-flex items-center gap-1 flex-shrink-0">
+            <StationXTriageScore :chat="chat" />
+            <CardPriorityIcon
+              :priority="chat.priority"
+              class="flex-shrink-0 !size-3.5"
+            />
+          </span>
         </div>
       </div>
       <h4

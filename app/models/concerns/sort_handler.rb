@@ -23,6 +23,17 @@ module SortHandler
       order(generate_sql_query("(waiting_since IS NULL), waiting_since #{sort_direction.to_s.upcase}, created_at ASC"))
     end
 
+    # StationX: HAL's triage score, custom attribute `triage_score` (0-10), Nathan 2026-12-07. A JSON number or digit
+    # string counts; anything else is "no score" (never a cast error). Unscored last in BOTH directions, then newest
+    # activity, then newest display_id (stable pages; the client tie-breaks on the same id). Columns are qualified:
+    # contacts also has custom_attributes and last_activity_at. Client twin: helper/stationxTriageScore.js.
+    def sort_on_triage_score(sort_direction = :desc)
+      direction = sort_direction.to_s.casecmp?('asc') ? 'ASC' : 'DESC'
+      score = "conversations.custom_attributes->>'triage_score'"
+      order(Arel.sql("CASE WHEN #{score} ~ '^[0-9]+(\\.[0-9]+)?$' THEN (#{score})::numeric END #{direction} NULLS LAST, " \
+                     'conversations.last_activity_at DESC, conversations.display_id DESC'))
+    end
+
     def last_messaged_conversations
       Message.except(:order).select(
         'DISTINCT ON (conversation_id) conversation_id, id, created_at, message_type'

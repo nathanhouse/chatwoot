@@ -28,6 +28,9 @@ export default {
     WAITING_SINCE_DESC: 'waiting_since_desc',
     PRIORITY_DESC_CREATED_AT_ASC: 'priority_desc_created_at_asc',
     UNREAD: 'unread',
+    // StationX: HAL's triage score (helper/stationxTriageScore.js).
+    TRIAGE_SCORE_DESC: 'triage_score_desc',
+    TRIAGE_SCORE_ASC: 'triage_score_asc',
   },
   ARTICLE_STATUS_TYPES: {
     DRAFT: 0,
