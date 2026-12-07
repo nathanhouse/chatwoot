@@ -90,7 +90,8 @@ describe('ConversationCard (compact) triage score', () => {
       props: { chat, currentContact, inbox: { id: 1 }, ...props },
       global: { stubs: { 'fluent-icon': true } },
     });
-  const avatarColumn = wrapper => wrapper.find('div.relative > div.relative');
+  const avatarColumn = wrapper =>
+    wrapper.find('[data-testid="card-avatar-column"]');
   const avatar = wrapper => wrapper.findComponent({ name: 'Avatar' });
 
   it('puts the badge at the top of the avatar column and moves the avatar down under it', () => {
@@ -131,18 +132,28 @@ describe('ConversationCardExpanded triage score', () => {
       global: { stubs: { 'fluent-icon': true } },
     });
 
-  it('stacks the badge above the contact avatar and lets the row grow', () => {
+  it('puts the badge above the contact avatar in extra top padding; the row grows', () => {
     const wrapper = mountRow(chatWith({ triage_score: 9 }));
-    expect(wrapper.findComponent(StationXTriageScore).exists()).toBe(true);
+    const badge = wrapper.findComponent(StationXTriageScore);
+    expect(badge.exists()).toBe(true);
+    expect(badge.classes()).toEqual(
+      expect.arrayContaining(['absolute', 'bottom-full', 'mb-1'])
+    );
     expect(wrapper.classes()).toEqual(
-      expect.arrayContaining(['min-h-12', 'py-2'])
+      expect.arrayContaining(['min-h-12', 'pt-7', 'pb-2'])
     );
     expect(wrapper.classes()).not.toContain('h-12');
   });
 
-  it('keeps an unscored row at the upstream fixed height with no badge', () => {
+  it('keeps an unscored row at the upstream fixed height with no badge or wrapper', () => {
     const wrapper = mountRow(chatWith({}));
     expect(wrapper.findComponent(StationXTriageScore).exists()).toBe(false);
     expect(wrapper.classes()).toContain('h-12');
+    // the avatar sits straight in upstream's left section, not in a StationX wrapper
+    const parent = wrapper.findComponent({ name: 'CardAvatar' }).element
+      .parentElement;
+    expect([...parent.classList]).toEqual(
+      expect.arrayContaining(['gap-2', 'min-w-0', 'flex-1'])
+    );
   });
 });

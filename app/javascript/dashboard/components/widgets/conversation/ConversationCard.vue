@@ -132,6 +132,7 @@ watch(
     <div
       class="relative"
       :class="{ 'flex flex-col items-center pt-3': showTriageScore }"
+      data-testid="card-avatar-column"
       @mouseenter="onThumbnailHover"
       @mouseleave="onThumbnailLeave"
     >

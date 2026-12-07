@@ -86,7 +86,7 @@ const showTriageScore = computed(() => getTriageScore(props.chat) !== null);
       'grid-cols-[minmax(0,2fr)_max-content]': !showLabelsSection,
       // StationX: upstream's fixed h-12; a scored row grows to fit the score above the avatar
       'h-12': !showTriageScore,
-      'min-h-12 py-2': showTriageScore,
+      'min-h-12 pt-7 pb-2': showTriageScore,
     }"
     @click="$emit('click', $event)"
     @contextmenu="$emit('contextmenu', $event)"
@@ -154,12 +154,13 @@ const showTriageScore = computed(() => getTriageScore(props.chat) !== null);
         </span>
       </div>
 
-      <!-- StationX: triage score above the contact avatar; a scored row grows to fit both (Nathan 2026-12-07) -->
-      <div
-        class="flex flex-col items-center flex-shrink-0"
-        :class="{ 'gap-1': showTriageScore }"
-      >
-        <StationXTriageScore v-if="showTriageScore" :chat="chat" />
+      <!-- StationX: a scored row shows the score above the contact avatar (absolute, in the row's extra top
+           padding) so the avatar stays on the row's centre line with the name; unscored rows are upstream. -->
+      <div v-if="showTriageScore" class="relative flex-shrink-0">
+        <StationXTriageScore
+          :chat="chat"
+          class="absolute bottom-full mb-1 left-1/2 -translate-x-1/2"
+        />
         <CardAvatar
           :contact="currentContact"
           :selected="false"
@@ -167,6 +168,13 @@ const showTriageScore = computed(() => getTriageScore(props.chat) !== null);
           :hide-thumbnail="false"
         />
       </div>
+      <CardAvatar
+        v-else
+        :contact="currentContact"
+        :selected="false"
+        :enable-selection="false"
+        :hide-thumbnail="false"
+      />
 
       <h4
         class="text-heading-3 my-0 capitalize truncate text-n-slate-12 font-medium w-32 flex-shrink-0"
