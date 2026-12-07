@@ -161,6 +161,7 @@ const showTriageScore = computed(() => getTriageScore(props.chat) !== null);
           :chat="chat"
           class="absolute bottom-full mb-1 left-1/2 -translate-x-1/2"
         />
+        <!-- StationX: keep these props identical to the v-else CardAvatar below -->
         <CardAvatar
           :contact="currentContact"
           :selected="false"

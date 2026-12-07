@@ -137,8 +137,21 @@ describe('ConversationCardExpanded triage score', () => {
     const badge = wrapper.findComponent(StationXTriageScore);
     expect(badge.exists()).toBe(true);
     expect(badge.classes()).toEqual(
-      expect.arrayContaining(['absolute', 'bottom-full', 'mb-1'])
+      expect.arrayContaining([
+        'absolute',
+        'bottom-full',
+        'mb-1',
+        'left-1/2',
+        '-translate-x-1/2',
+      ])
     );
+    // positioned against the avatar wrapper, not the row (else it sits over the card above)
+    const anchor = badge.element.parentElement;
+    expect([...anchor.classList]).toContain('relative');
+    expect(anchor).not.toBe(wrapper.element);
+    expect(
+      wrapper.findComponent({ name: 'CardAvatar' }).element.parentElement
+    ).toBe(anchor);
     expect(wrapper.classes()).toEqual(
       expect.arrayContaining(['min-h-12', 'pt-7', 'pb-2'])
     );
