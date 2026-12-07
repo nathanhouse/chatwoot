@@ -63,3 +63,26 @@ describe.each([
     expect(badge.props('chat').custom_attributes.triage_score).toBe(6);
   });
 });
+
+describe('ConversationCard without a score', () => {
+  it('keeps the meta row hidden, as upstream does (no score, no priority, no assignee)', () => {
+    const wrapper = shallowMount(ConversationCard, {
+      props: { chat: chatWith({}), currentContact, inbox: { id: 1 } },
+      global: { stubs: { 'fluent-icon': true } },
+    });
+    expect(wrapper.vm.$.setupState.showMetaSection).toBeFalsy();
+    expect(wrapper.findComponent(StationXTriageScore).exists()).toBe(false);
+  });
+
+  it('shows the meta row when there is a score', () => {
+    const wrapper = shallowMount(ConversationCard, {
+      props: {
+        chat: chatWith({ triage_score: 0 }),
+        currentContact,
+        inbox: { id: 1 },
+      },
+      global: { stubs: { 'fluent-icon': true } },
+    });
+    expect(wrapper.vm.$.setupState.showMetaSection).toBeTruthy();
+  });
+});
