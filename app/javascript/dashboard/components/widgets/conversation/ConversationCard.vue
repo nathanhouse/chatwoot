@@ -9,7 +9,6 @@ import TimeAgo from 'dashboard/components/ui/TimeAgo.vue';
 import CardLabels from './conversationCardComponents/CardLabels.vue';
 import CardPriorityIcon from 'dashboard/components-next/Conversation/ConversationCard/CardPriorityIcon.vue';
 import StationXTriageScore from 'dashboard/components-next/Conversation/ConversationCard/StationXTriageScore.vue';
-import { getTriageScore } from 'dashboard/helper/stationxTriageScore';
 import UnreadBadge from 'dashboard/components-next/Conversation/ConversationCard/UnreadBadge.vue';
 import SLACardLabel from './components/SLACardLabel.vue';
 import VoiceCallStatus from './VoiceCallStatus.vue';
@@ -56,8 +55,7 @@ const showMetaSection = computed(() => {
   return (
     props.showInboxName ||
     (props.showAssignee && props.assignee.name) ||
-    props.chat.priority ||
-    getTriageScore(props.chat) !== null // StationX: the score sits in this row
+    props.chat.priority
   );
 });
 
@@ -150,6 +148,13 @@ watch(
           </label>
         </template>
       </Avatar>
+      <!-- StationX: triage score centred above the avatar, in its top margin (absolute: card height unchanged) -->
+      <StationXTriageScore
+        v-if="!hideThumbnail"
+        :chat="chat"
+        class="absolute left-1/2 -translate-x-1/2"
+        :class="showInboxName ? 'top-4' : 'top-0.5'"
+      />
     </div>
     <div class="px-0 py-3 flex-1 min-w-0 border-line">
       <div
@@ -177,14 +182,10 @@ watch(
             />
             <span class="truncate">{{ assignee.name }}</span>
           </span>
-          <!-- StationX: triage score next to the priority icon -->
-          <span class="inline-flex items-center gap-1 flex-shrink-0">
-            <StationXTriageScore :chat="chat" />
-            <CardPriorityIcon
-              :priority="chat.priority"
-              class="flex-shrink-0 !size-3.5"
-            />
-          </span>
+          <CardPriorityIcon
+            :priority="chat.priority"
+            class="flex-shrink-0 !size-3.5"
+          />
         </div>
       </div>
       <h4

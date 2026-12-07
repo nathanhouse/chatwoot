@@ -97,11 +97,6 @@ const selectedModel = computed({
         <CardPriorityIcon :priority="chat.priority" show-empty />
       </div>
 
-      <!-- StationX: triage score (fixed slot so rows stay aligned) -->
-      <div class="w-6 flex items-center justify-center flex-shrink-0">
-        <StationXTriageScore :chat="chat" />
-      </div>
-
       <div class="w-4 flex items-center justify-center flex-shrink-0">
         <Avatar
           v-if="showAssignee && assignee.name"
@@ -153,12 +148,20 @@ const selectedModel = computed({
         </span>
       </div>
 
-      <CardAvatar
-        :contact="currentContact"
-        :selected="false"
-        :enable-selection="false"
-        :hide-thumbnail="false"
-      />
+      <!-- StationX: triage score centred above the contact avatar (absolute: row height unchanged) -->
+      <div class="relative flex-shrink-0">
+        <CardAvatar
+          :contact="currentContact"
+          :selected="false"
+          :enable-selection="false"
+          :hide-thumbnail="false"
+        />
+        <StationXTriageScore
+          :chat="chat"
+          size="xs"
+          class="absolute bottom-full left-1/2 -translate-x-1/2"
+        />
+      </div>
 
       <h4
         class="text-heading-3 my-0 capitalize truncate text-n-slate-12 font-medium w-32 flex-shrink-0"
