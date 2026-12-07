@@ -15,8 +15,8 @@ const props = defineProps({
 
 const TONES = {
   red: 'bg-n-ruby-3 text-n-ruby-11',
-  amber: 'bg-n-amber-3 text-n-amber-11',
-  blue: 'bg-n-blue-3 text-n-blue-11',
+  amber: 'bg-n-amber-3 text-n-amber-12',
+  blue: 'bg-n-blue-3 text-n-blue-12',
   grey: 'bg-n-slate-4 text-n-slate-12',
   neutral: 'bg-n-slate-2 text-n-slate-11 outline outline-1 outline-n-slate-6',
 };
