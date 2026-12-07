@@ -1,6 +1,6 @@
 <script setup>
-// StationX: the triage score as a small coloured number, placed above the contact avatar by the cards
-// (Nathan 2026-12-07).
+// StationX: the triage score as a coloured number the size of a label chip, placed above the contact avatar by
+// the cards (Nathan 2026-12-07).
 import { computed } from 'vue';
 import {
   displayTriageScore,
@@ -10,8 +10,6 @@ import {
 
 const props = defineProps({
   chat: { type: Object, required: true },
-  // 'sm' = compact card, 'xs' = the one-line expanded row (12px of room above its avatar)
-  size: { type: String, default: 'sm' },
 });
 
 const TONES = {
@@ -20,10 +18,6 @@ const TONES = {
   blue: 'bg-n-blue-3 text-n-blue-12',
   grey: 'bg-n-slate-4 text-n-slate-12',
   neutral: 'bg-n-slate-2 text-n-slate-11 outline outline-1 outline-n-slate-6',
-};
-const SIZES = {
-  sm: 'h-3.5 min-w-[1.125rem] px-1 text-[0.625rem] leading-[0.875rem]',
-  xs: 'h-3 min-w-[1rem] px-0.5 text-[0.5625rem] leading-3',
 };
 
 const score = computed(() => {
@@ -39,8 +33,8 @@ const tone = computed(() =>
   <span
     v-if="score !== null"
     v-tooltip.top="$t('CHAT_LIST.TRIAGE_SCORE_TOOLTIP')"
-    class="triage-score z-[1] inline-flex items-center justify-center rounded font-semibold tabular-nums pointer-events-auto"
-    :class="[TONES[tone], SIZES[size] || SIZES.sm]"
+    class="triage-score inline-flex items-center justify-center flex-shrink-0 h-5 min-w-[1.5rem] px-1.5 rounded-md text-xs leading-5 font-semibold tabular-nums"
+    :class="TONES[tone]"
     :data-tone="tone"
   >
     {{ score }}

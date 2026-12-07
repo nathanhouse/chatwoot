@@ -68,10 +68,10 @@ describe('StationXTriageScore', () => {
     ).toBe('red');
   });
 
-  it('has a smaller size for the one-line expanded row', () => {
-    expect(
-      render(chatWith({ triage_score: 5 }), { size: 'xs' }).classes()
-    ).toContain('h-3');
+  it('is the size of a label chip (20px tall, 12px text)', () => {
+    expect(render(chatWith({ triage_score: 5 })).classes()).toEqual(
+      expect.arrayContaining(['h-5', 'text-xs'])
+    );
   });
 
   it.each([
@@ -90,17 +90,28 @@ describe('ConversationCard (compact) triage score', () => {
       props: { chat, currentContact, inbox: { id: 1 }, ...props },
       global: { stubs: { 'fluent-icon': true } },
     });
+  const avatarColumn = wrapper => wrapper.find('div.relative > div.relative');
+  const avatar = wrapper => wrapper.findComponent({ name: 'Avatar' });
 
-  it('puts the badge in the avatar column, absolutely positioned (card height unchanged)', () => {
-    const badge = mountCard(chatWith({ triage_score: 6 })).findComponent(
-      StationXTriageScore
-    );
+  it('puts the badge at the top of the avatar column and moves the avatar down under it', () => {
+    const wrapper = mountCard(chatWith({ triage_score: 6 }));
+    const badge = wrapper.findComponent(StationXTriageScore);
     expect(badge.exists()).toBe(true);
-    expect(badge.props('chat').custom_attributes.triage_score).toBe(6);
-    expect(badge.classes()).toContain('absolute');
+    expect(badge.classes()).not.toContain('absolute');
+    expect(avatarColumn(wrapper).classes()).toEqual(
+      expect.arrayContaining(['flex', 'flex-col', 'pt-3'])
+    );
+    expect(avatar(wrapper).classes()).toContain('mt-1.5');
   });
 
-  it('does not open the meta row above the name, so the card keeps its upstream height', () => {
+  it('leaves an unscored card exactly as upstream: no badge, avatar not moved', () => {
+    const wrapper = mountCard(chatWith({}));
+    expect(wrapper.findComponent(StationXTriageScore).exists()).toBe(false);
+    expect(avatarColumn(wrapper).classes()).not.toContain('flex-col');
+    expect(avatar(wrapper).classes()).toContain('mt-4');
+  });
+
+  it('does not open the meta row above the name', () => {
     const wrapper = mountCard(chatWith({ triage_score: 0 }));
     expect(wrapper.vm.$.setupState.showMetaSection).toBeFalsy();
   });
@@ -114,18 +125,24 @@ describe('ConversationCard (compact) triage score', () => {
 });
 
 describe('ConversationCardExpanded triage score', () => {
-  it('puts a small badge above the contact avatar', () => {
-    const badge = shallowMount(ConversationCardExpanded, {
-      props: {
-        chat: chatWith({ triage_score: 9 }),
-        currentContact,
-        inbox: { id: 1 },
-      },
+  const mountRow = chat =>
+    shallowMount(ConversationCardExpanded, {
+      props: { chat, currentContact, inbox: { id: 1 } },
       global: { stubs: { 'fluent-icon': true } },
-    }).findComponent(StationXTriageScore);
-    expect(badge.props('size')).toBe('xs');
-    expect(badge.classes()).toEqual(
-      expect.arrayContaining(['absolute', 'bottom-full'])
+    });
+
+  it('stacks the badge above the contact avatar and lets the row grow', () => {
+    const wrapper = mountRow(chatWith({ triage_score: 9 }));
+    expect(wrapper.findComponent(StationXTriageScore).exists()).toBe(true);
+    expect(wrapper.classes()).toEqual(
+      expect.arrayContaining(['min-h-12', 'py-2'])
     );
+    expect(wrapper.classes()).not.toContain('h-12');
+  });
+
+  it('keeps an unscored row at the upstream fixed height with no badge', () => {
+    const wrapper = mountRow(chatWith({}));
+    expect(wrapper.findComponent(StationXTriageScore).exists()).toBe(false);
+    expect(wrapper.classes()).toContain('h-12');
   });
 });

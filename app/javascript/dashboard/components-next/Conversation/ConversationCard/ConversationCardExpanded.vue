@@ -6,6 +6,7 @@ import CardContent from './CardContent.vue';
 import CardLabels from './CardLabelsV5.vue';
 import CardPriorityIcon from './CardPriorityIcon.vue';
 import StationXTriageScore from './StationXTriageScore.vue';
+import { getTriageScore } from 'dashboard/helper/stationxTriageScore';
 import InboxName from 'dashboard/components-next/Conversation/InboxName.vue';
 import Avatar from 'next/avatar/Avatar.vue';
 import TimeAgo from 'dashboard/components/ui/TimeAgo.vue';
@@ -67,13 +68,15 @@ const selectedModel = computed({
     }
   },
 });
+// StationX: a scored row shows the score above the contact avatar.
+const showTriageScore = computed(() => getTriageScore(props.chat) !== null);
 // StationX: the open ticket (isActiveChat) is blue with a left bar instead of upstream's faint grey, so it
 // stands out in the list (Alan 2026-11-04). Change is only in the 'active' class below.
 </script>
 
 <template>
   <div
-    class="conversation relative cursor-pointer group grid gap-4 items-center px-3 h-12 border-b border-n-slate-3 hover:border-n-surface-1 hover:z-[1] before:content-[none] before:absolute before:-top-px before:inset-x-0 before:h-px before:bg-n-surface-1 before:pointer-events-none hover:before:content-['']"
+    class="conversation relative cursor-pointer group grid gap-4 items-center px-3 border-b border-n-slate-3 hover:border-n-surface-1 hover:z-[1] before:content-[none] before:absolute before:-top-px before:inset-x-0 before:h-px before:bg-n-surface-1 before:pointer-events-none hover:before:content-['']"
     :class="{
       'active animate-card-select !bg-n-blue-4 dark:!bg-n-slate-4 shadow-[inset_0.1875rem_0_0_0_theme(colors.n.brand)] !border-n-surface-1':
         isActiveChat,
@@ -81,6 +84,9 @@ const selectedModel = computed({
       'hover:bg-n-alpha-1': !isActiveChat && !selected,
       'grid-cols-[minmax(0,2fr)_minmax(0,1fr)]': showLabelsSection,
       'grid-cols-[minmax(0,2fr)_max-content]': !showLabelsSection,
+      // StationX: upstream's fixed h-12; a scored row grows to fit the score above the avatar
+      'h-12': !showTriageScore,
+      'min-h-12 py-2': showTriageScore,
     }"
     @click="$emit('click', $event)"
     @contextmenu="$emit('contextmenu', $event)"
@@ -148,18 +154,17 @@ const selectedModel = computed({
         </span>
       </div>
 
-      <!-- StationX: triage score centred above the contact avatar (absolute: row height unchanged) -->
-      <div class="relative flex-shrink-0">
+      <!-- StationX: triage score above the contact avatar; a scored row grows to fit both (Nathan 2026-12-07) -->
+      <div
+        class="flex flex-col items-center flex-shrink-0"
+        :class="{ 'gap-1': showTriageScore }"
+      >
+        <StationXTriageScore v-if="showTriageScore" :chat="chat" />
         <CardAvatar
           :contact="currentContact"
           :selected="false"
           :enable-selection="false"
           :hide-thumbnail="false"
-        />
-        <StationXTriageScore
-          :chat="chat"
-          size="xs"
-          class="absolute bottom-full left-1/2 -translate-x-1/2"
         />
       </div>
 
