@@ -2,15 +2,9 @@
 # Design: ~/.claude/context/projects/chatwoot/triage-score-spec.md (HAL).
 require 'rails_helper'
 
-RSpec.describe 'StationX triage score sort' do
+RSpec.describe StationxTriageScoreSort do
   let(:account) { create(:account) }
   let(:now) { Time.zone.now }
-
-  def conv(score, activity_days_ago)
-    attrs = score.equal?(:none) ? {} : { 'triage_score' => score }
-    create(:conversation, account: account, custom_attributes: attrs, last_activity_at: now - activity_days_ago.days)
-  end
-
   let!(:six_newer) { conv(6, 1) }
   let!(:six_older) { conv(6, 5) }
   let!(:five) { conv(5, 9) }
@@ -19,6 +13,11 @@ RSpec.describe 'StationX triage score sort' do
   let!(:unscored_older) { conv(:none, 7) }
 
   let(:scope) { Conversation.where(account: account) }
+
+  def conv(score, activity_days_ago)
+    attrs = score.equal?(:none) ? {} : { 'triage_score' => score }
+    create(:conversation, account: account, custom_attributes: attrs, last_activity_at: now - activity_days_ago.days)
+  end
 
   describe 'Conversation.sort_on_triage_score' do
     it 'puts the highest score first, ties by newest activity, unscored last' do
@@ -69,6 +68,7 @@ RSpec.describe 'StationX triage score sort' do
         create(:message, conversation: c, account: account, content: 'refund please', message_type: :incoming)
       end
 
+      Current.account = account
       result = ConversationFinder.new(agent, { q: 'refund', sort_by: 'triage_score_desc', assignee_type: 'all', page: 1 }).perform
 
       expect(result[:conversations].map(&:id)).to eq [six_newer, six_older, four].map(&:id)
