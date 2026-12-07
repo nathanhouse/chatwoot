@@ -59,6 +59,15 @@ describe('StationXTriageScore', () => {
     expect(badge.attributes('data-tone')).toBe('neutral');
   });
 
+  it('shows a long decimal to one place, coloured by what it shows', () => {
+    const badge = render(chatWith({ triage_score: 6.6666667 }));
+    expect(badge.text()).toBe('6.7');
+    expect(badge.attributes('data-tone')).toBe('blue');
+    expect(
+      render(chatWith({ triage_score: 8.96 })).attributes('data-tone')
+    ).toBe('red');
+  });
+
   it('has a smaller size for the one-line expanded row', () => {
     expect(
       render(chatWith({ triage_score: 5 }), { size: 'xs' }).classes()

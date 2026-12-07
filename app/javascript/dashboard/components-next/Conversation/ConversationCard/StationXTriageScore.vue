@@ -3,6 +3,7 @@
 // (Nathan 2026-12-07).
 import { computed } from 'vue';
 import {
+  displayTriageScore,
   getTriageScore,
   triageScoreTone,
 } from 'dashboard/helper/stationxTriageScore';
@@ -25,7 +26,10 @@ const SIZES = {
   xs: 'h-3 min-w-[1rem] px-0.5 text-[0.5625rem] leading-3',
 };
 
-const score = computed(() => getTriageScore(props.chat));
+const score = computed(() => {
+  const raw = getTriageScore(props.chat);
+  return raw === null ? null : displayTriageScore(raw);
+});
 const tone = computed(() =>
   score.value === null ? null : triageScoreTone(score.value)
 );

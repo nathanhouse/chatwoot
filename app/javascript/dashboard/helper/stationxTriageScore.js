@@ -11,7 +11,11 @@ export const getTriageScore = conversation => {
   return SCORE_PATTERN.test(text) ? Number(text) : null;
 };
 
-// Colour band (Nathan 2026-12-07: "10's red, et cetera"): 9-10 red · 7-8 amber · 4-6 blue · 1-3 grey · 0 neutral.
+// What the badge shows: whole numbers as they are, anything else to one decimal (keeps the badge narrow).
+export const displayTriageScore = score =>
+  Number.isInteger(score) ? score : Math.round(score * 10) / 10;
+
+// Colour band, judged on the DISPLAYED value (Nathan 2026-12-07: "10's red, et cetera"): 9-10 red · 7-8 amber · 4-6 blue · 1-3 grey · 0 neutral.
 export const triageScoreTone = score => {
   if (score >= 9) return 'red';
   if (score >= 7) return 'amber';
