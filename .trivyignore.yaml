@@ -436,7 +436,7 @@ vulnerabilities:
     purls:
       - "pkg:gem/image_processing@1.12.2"
     expired_at: 2026-12-31
-    statement: CRITICAL; code execution via operation dispatch. PRODUCTION - Active Storage uses it for avatar/attachment previews, but app code only calls representation(resize_to_fill - [250, nil]) with fixed arguments, no user-chosen operations. Fixed in v4.20.x (2.2.2)
+    statement: CRITICAL; code execution via operation dispatch. PRODUCTION - Active Storage uses it for avatar/attachment previews, but app code only calls representation with resize_to_fill [250, nil] with fixed arguments, no user-chosen operations. Fixed in v4.20.x (2.2.2)
   - id: GHSA-v99p-m5vm-fqqc
     purls:
       - "pkg:gem/image_processing@1.12.2"
@@ -446,7 +446,7 @@ vulnerabilities:
     purls:
       - "pkg:gem/oauth2@2.0.22"
     expired_at: 2026-12-31
-    statement: CRITICAL; credentials can leak on cross-origin redirects. PRODUCTION - OAuth2 - -Client in google_concern.rb / notion_concern.rb talks to fixed provider URLs; reachable if a provider endpoint redirects cross-origin
+    statement: "CRITICAL; credentials can leak on cross-origin redirects. PRODUCTION gem. The app builds 7 OAuth2::Client objects (google, notion, microsoft, instagram, tiktok, linear, shopify); all but shopify use fixed provider URLs. Shopify callbacks_controller.rb builds its site from params[:shop] unchecked, but the Shopify integration is not configured on our server (SHOPIFY_CLIENT_ID/SECRET empty, 0 hooks, checked 2026-12-08), so no secret can be sent. Fixed in upstream v4.20.x"
   - id: CVE-2026-142592
     purls:
       - "pkg:gem/rack@3.2.8"
@@ -500,14 +500,14 @@ vulnerabilities:
       - "pkg:npm/%40intlify/core-base@9.14.5"
       - "pkg:npm/%40intlify/shared@9.14.5"
     expired_at: 2026-12-31
-    statement: HIGH; XSS via HTML sanitizer parsing mismatch. PRODUCTION - vue-i18n ships in the browser bundle; no v-html='$t(...)' found in app/javascript, but not proven unreachable
+    statement: "HIGH; XSS via HTML sanitizer parsing mismatch. PRODUCTION and possibly REACHABLE - translation output is rendered as HTML via v-dompurify-html=\"$t(...)\" in MergeContactSummary.vue (interpolates contact names a website visitor can set) and BasePaywallModal.vue, and via v-html of t(REGISTER.TERMS_ACCEPT) in Signup/Form.vue; no createI18n sets escapeParameter; the only guard is DOMPurify 3.4.13, itself ignored below (CVE-2026-144292)"
   - id: GHSA-7356-3q55-jvxm
     purls:
       - "pkg:npm/vue-i18n@9.14.5"
       - "pkg:npm/%40intlify/core-base@9.14.5"
       - "pkg:npm/%40intlify/shared@9.14.5"
     expired_at: 2026-12-31
-    statement: same advisory as CVE-2026-144407; HIGH; XSS via HTML sanitizer parsing mismatch. PRODUCTION - vue-i18n ships in the browser bundle; no v-html='$t(...)' found in app/javascript, but not proven unreachable
+    statement: "same advisory as CVE-2026-144407; HIGH; XSS via HTML sanitizer parsing mismatch. PRODUCTION and possibly REACHABLE - translation output is rendered as HTML via v-dompurify-html=\"$t(...)\" in MergeContactSummary.vue (interpolates contact names a website visitor can set) and BasePaywallModal.vue, and via v-html of t(REGISTER.TERMS_ACCEPT) in Signup/Form.vue; no createI18n sets escapeParameter; the only guard is DOMPurify 3.4.13, itself ignored below (CVE-2026-144292)"
   - id: CVE-2026-144408
     purls:
       - "pkg:npm/vue-i18n@9.14.5"
@@ -547,13 +547,13 @@ vulnerabilities:
       - "pkg:npm/ws@8.18.0"
       - "pkg:npm/ws@8.18.3"
     expired_at: 2027-01-31
-    statement: HIGH; DEV/TEST ONLY - pulled in only by jsdom@20.0.3 and jsdom@27.2.0 (Vitest test environment); not in the browser bundle or server
+    statement: "HIGH; DEV/TEST ONLY - pulled in only by jsdom@20.0.3 (histoire component-preview tool) and jsdom@27.2.0 (Vitest test environment); not in the browser bundle or server"
   - id: GHSA-37g9-w4hg-h9qr
     purls:
       - "pkg:npm/ws@8.18.0"
       - "pkg:npm/ws@8.18.3"
     expired_at: 2027-01-31
-    statement: same advisory as CVE-2026-140009; HIGH; DEV/TEST ONLY - pulled in only by jsdom@20.0.3 and jsdom@27.2.0 (Vitest test environment); not in the browser bundle or server
+    statement: "same advisory as CVE-2026-140009; HIGH; DEV/TEST ONLY - pulled in only by jsdom@20.0.3 (histoire component-preview tool) and jsdom@27.2.0 (Vitest test environment); not in the browser bundle or server"
   - id: CVE-2026-137199
     purls:
       - "pkg:npm/cross-spawn@7.0.6"

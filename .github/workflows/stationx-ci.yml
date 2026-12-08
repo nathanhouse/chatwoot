@@ -92,7 +92,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # trivy SKIPS dev dependencies by default; include them (estate rule 2026-09-25).
-      # HIGH/CRITICAL fail. Upstream v4.18.0's 69 advisories are baselined in .trivyignore.yaml (expire 2027-01-31).
+      # HIGH/CRITICAL fail. Upstream advisories are baselined in .trivyignore.yaml (v4.18.0 set expires 2027-01-31; Dec 2026 production-reachable set expires 2026-12-31).
       - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         # The baseline is passed as TRIVY_IGNOREFILE, not the action's `trivyignores` input: that input
         # concatenates files into a plain-text ignore list, which would break the YAML (purl + expiry) format.
