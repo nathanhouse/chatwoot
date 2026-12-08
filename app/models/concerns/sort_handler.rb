@@ -1,5 +1,6 @@
 module SortHandler
   extend ActiveSupport::Concern
+  include StationxTriageScoreSort # StationX: sort_on_triage_score
 
   class_methods do
     def sort_on_last_activity_at(sort_direction = :desc)

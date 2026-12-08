@@ -8,6 +8,8 @@ import InboxName from '../InboxName.vue';
 import TimeAgo from 'dashboard/components/ui/TimeAgo.vue';
 import CardLabels from './conversationCardComponents/CardLabels.vue';
 import CardPriorityIcon from 'dashboard/components-next/Conversation/ConversationCard/CardPriorityIcon.vue';
+import StationXTriageScore from 'dashboard/components-next/Conversation/ConversationCard/StationXTriageScore.vue';
+import { getTriageScore } from 'dashboard/helper/stationxTriageScore';
 import UnreadBadge from 'dashboard/components-next/Conversation/ConversationCard/UnreadBadge.vue';
 import SLACardLabel from './components/SLACardLabel.vue';
 import VoiceCallStatus from './VoiceCallStatus.vue';
@@ -57,6 +59,11 @@ const showMetaSection = computed(() => {
     props.chat.priority
   );
 });
+
+// StationX: a scored card shows the score at the top of the avatar column and moves the avatar down under it.
+const showTriageScore = computed(
+  () => !props.hideThumbnail && getTriageScore(props.chat) !== null
+);
 
 const isAIAssignee = computed(() =>
   ['AgentBot', 'Captain::Assistant'].includes(props.chat?.meta?.assignee_type)
@@ -124,16 +131,19 @@ watch(
   >
     <div
       class="relative"
+      :class="{ 'flex flex-col items-center pt-3': showTriageScore }"
+      data-testid="card-avatar-column"
       @mouseenter="onThumbnailHover"
       @mouseleave="onThumbnailLeave"
     >
+      <StationXTriageScore v-if="showTriageScore" :chat="chat" />
       <Avatar
         v-if="!hideThumbnail"
         :name="currentContact.name"
         :src="currentContact.thumbnail"
         :size="32"
         :status="currentContact.availability_status"
-        :class="!showInboxName ? 'mt-4' : 'mt-8'"
+        :class="showTriageScore ? 'mt-1.5' : !showInboxName ? 'mt-4' : 'mt-8'"
         hide-offline-status
       >
         <template #overlay="{ size }">
