@@ -430,3 +430,157 @@ vulnerabilities:
       - "pkg:gem/activesupport@7.2.3.1"
     expired_at: 2026-12-31
     statement: same advisory as GHSA-8474-xrp6-wh69 (CVE id assigned Nov 2026); HIGH; DoS via Action Cable channel names, still reachable (upstream says so); accepted until Rails 8
+  # --- Dec 2026: new advisories in upstream v4.18.0 deps (HAL + Nathan, 2026-12-08). Stop-gap until the
+  # upstream upgrade (v4.20.x fixes the gems). Production-reachable ones expire 2026-12-31; dev/test-only 2027-01-31.
+  - id: GHSA-jm85-wxjw-3vv5
+    purls:
+      - "pkg:gem/image_processing@1.12.2"
+    expired_at: 2026-12-31
+    statement: CRITICAL; code execution via operation dispatch. PRODUCTION - Active Storage uses it for avatar/attachment previews, but app code only calls representation(resize_to_fill - [250, nil]) with fixed arguments, no user-chosen operations. Fixed in v4.20.x (2.2.2)
+  - id: GHSA-v99p-m5vm-fqqc
+    purls:
+      - "pkg:gem/image_processing@1.12.2"
+    expired_at: 2026-12-31
+    statement: CRITICAL; command execution via MiniMagick option names. PRODUCTION gem, but load_defaults 7.0 sets the vips processor (no variant_processor override in config) and option names are fixed in app code. Fixed in v4.20.x
+  - id: GHSA-h4fh-g8xf-8255
+    purls:
+      - "pkg:gem/oauth2@2.0.22"
+    expired_at: 2026-12-31
+    statement: CRITICAL; credentials can leak on cross-origin redirects. PRODUCTION - OAuth2 - -Client in google_concern.rb / notion_concern.rb talks to fixed provider URLs; reachable if a provider endpoint redirects cross-origin
+  - id: CVE-2026-142592
+    purls:
+      - "pkg:gem/rack@3.2.8"
+    expired_at: 2026-12-31
+    statement: HIGH; CPU-exhaustion DoS in the multipart parser. PRODUCTION and REACHABLE - any multipart upload hits it. Fixed in rack 3.2.9 (upstream v4.20.x)
+  - id: GHSA-58mf-c3jj-277p
+    purls:
+      - "pkg:gem/rack@3.2.8"
+    expired_at: 2026-12-31
+    statement: same advisory as CVE-2026-142592; HIGH; CPU-exhaustion DoS in the multipart parser. PRODUCTION and REACHABLE - any multipart upload hits it. Fixed in rack 3.2.9 (upstream v4.20.x)
+  - id: CVE-2026-140016
+    purls:
+      - "pkg:gem/websocket-driver@0.8.2"
+    expired_at: 2026-12-31
+    statement: CRITICAL; message corruption / DoS from a crafted client message. PRODUCTION and REACHABLE - Action Cable websockets. Fixed in 0.9.x (upstream v4.20.x has 0.9.2)
+  - id: GHSA-pf93-24xc-xgxc
+    purls:
+      - "pkg:gem/websocket-driver@0.8.2"
+    expired_at: 2026-12-31
+    statement: same advisory as CVE-2026-140016; CRITICAL; message corruption / DoS from a crafted client message. PRODUCTION and REACHABLE - Action Cable websockets. Fixed in 0.9.x (upstream v4.20.x has 0.9.2)
+  - id: CVE-2026-140011
+    purls:
+      - "pkg:gem/websocket-driver@0.8.2"
+      - "pkg:gem/websocket-extensions@0.1.5"
+    expired_at: 2026-12-31
+    statement: HIGH; permessage-deflate issue. PRODUCTION and REACHABLE via Action Cable websockets
+  - id: GHSA-5qm2-87xf-x3ff
+    purls:
+      - "pkg:gem/websocket-driver@0.8.2"
+      - "pkg:gem/websocket-extensions@0.1.5"
+    expired_at: 2026-12-31
+    statement: same advisory as CVE-2026-140011; HIGH; permessage-deflate issue. PRODUCTION and REACHABLE via Action Cable websockets
+  - id: CVE-2026-140015
+    purls:
+      - "pkg:gem/websocket-driver@0.8.2"
+    expired_at: 2026-12-31
+    statement: HIGH; DoS via unbounded buffer growth on close. PRODUCTION and REACHABLE via Action Cable
+  - id: CVE-2026-144293
+    purls:
+      - "pkg:gem/websocket-driver@0.8.2"
+    expired_at: 2026-12-31
+    statement: HIGH; PRODUCTION and REACHABLE via Action Cable. Fixed in 0.9.2
+  - id: CVE-2026-144294
+    purls:
+      - "pkg:gem/websocket-driver@0.8.2"
+    expired_at: 2026-12-31
+    statement: HIGH; PRODUCTION and REACHABLE via Action Cable. Fixed in 0.9.2
+  - id: CVE-2026-144407
+    purls:
+      - "pkg:npm/vue-i18n@9.14.5"
+      - "pkg:npm/%40intlify/core-base@9.14.5"
+      - "pkg:npm/%40intlify/shared@9.14.5"
+    expired_at: 2026-12-31
+    statement: HIGH; XSS via HTML sanitizer parsing mismatch. PRODUCTION - vue-i18n ships in the browser bundle; no v-html='$t(...)' found in app/javascript, but not proven unreachable
+  - id: GHSA-7356-3q55-jvxm
+    purls:
+      - "pkg:npm/vue-i18n@9.14.5"
+      - "pkg:npm/%40intlify/core-base@9.14.5"
+      - "pkg:npm/%40intlify/shared@9.14.5"
+    expired_at: 2026-12-31
+    statement: same advisory as CVE-2026-144407; HIGH; XSS via HTML sanitizer parsing mismatch. PRODUCTION - vue-i18n ships in the browser bundle; no v-html='$t(...)' found in app/javascript, but not proven unreachable
+  - id: CVE-2026-144408
+    purls:
+      - "pkg:npm/vue-i18n@9.14.5"
+      - "pkg:npm/%40intlify/core-base@9.14.5"
+      - "pkg:npm/%40intlify/shared@9.14.5"
+    expired_at: 2026-12-31
+    statement: HIGH; XSS in server-side rendering. Package ships in the browser bundle; no createSSRApp/renderToString in app/javascript, so the SSR path is not used
+  - id: GHSA-9qc3-h48f-7h96
+    purls:
+      - "pkg:npm/vue-i18n@9.14.5"
+      - "pkg:npm/%40intlify/core-base@9.14.5"
+      - "pkg:npm/%40intlify/shared@9.14.5"
+    expired_at: 2026-12-31
+    statement: same advisory as CVE-2026-144408; HIGH; XSS in server-side rendering. Package ships in the browser bundle; no createSSRApp/renderToString in app/javascript, so the SSR path is not used
+  - id: CVE-2026-144409
+    purls:
+      - "pkg:npm/vue-i18n@9.14.5"
+    expired_at: 2026-12-31
+    statement: HIGH; prototype pollution via the locale argument of mergeLocaleMessage/DateTimeFormat/NumberFormat. Ships in the browser bundle; none of those functions is called in app/javascript
+  - id: GHSA-mp7h-j8pr-w35w
+    purls:
+      - "pkg:npm/vue-i18n@9.14.5"
+    expired_at: 2026-12-31
+    statement: same advisory as CVE-2026-144409; HIGH; prototype pollution via the locale argument of mergeLocaleMessage/DateTimeFormat/NumberFormat. Ships in the browser bundle; none of those functions is called in app/javascript
+  - id: CVE-2026-144292
+    purls:
+      - "pkg:npm/dompurify@3.4.13"
+    expired_at: 2026-12-31
+    statement: HIGH; sanitizer bypass. PRODUCTION and REACHABLE - HTMLSanitizer.js and the widget message bubbles sanitize customer-supplied HTML with it. Fixed in 3.5.0
+  - id: GHSA-hrxw-jjj6-2g2j
+    purls:
+      - "pkg:npm/dompurify@3.4.13"
+    expired_at: 2026-12-31
+    statement: same advisory as CVE-2026-144292; HIGH; sanitizer bypass. PRODUCTION and REACHABLE - HTMLSanitizer.js and the widget message bubbles sanitize customer-supplied HTML with it. Fixed in 3.5.0
+  - id: CVE-2026-140009
+    purls:
+      - "pkg:npm/ws@8.18.0"
+      - "pkg:npm/ws@8.18.3"
+    expired_at: 2027-01-31
+    statement: HIGH; DEV/TEST ONLY - pulled in only by jsdom@20.0.3 and jsdom@27.2.0 (Vitest test environment); not in the browser bundle or server
+  - id: GHSA-37g9-w4hg-h9qr
+    purls:
+      - "pkg:npm/ws@8.18.0"
+      - "pkg:npm/ws@8.18.3"
+    expired_at: 2027-01-31
+    statement: same advisory as CVE-2026-140009; HIGH; DEV/TEST ONLY - pulled in only by jsdom@20.0.3 and jsdom@27.2.0 (Vitest test environment); not in the browser bundle or server
+  - id: CVE-2026-137199
+    purls:
+      - "pkg:npm/cross-spawn@7.0.6"
+    expired_at: 2027-01-31
+    statement: CRITICAL; Windows-only command injection with batch files. DEV/BUILD ONLY - pulled in by eslint@8.57.0 and foreground-child@3.3.0 (also tests/playwright); the image builds and runs on Linux
+  - id: GHSA-ghv9-86vm-4v8m
+    purls:
+      - "pkg:npm/cross-spawn@7.0.6"
+    expired_at: 2027-01-31
+    statement: same advisory as CVE-2026-137199; CRITICAL; Windows-only command injection with batch files. DEV/BUILD ONLY - pulled in by eslint@8.57.0 and foreground-child@3.3.0 (also tests/playwright); the image builds and runs on Linux
+  - id: CVE-2026-137197
+    purls:
+      - "pkg:npm/cross-spawn@7.0.6"
+    expired_at: 2027-01-31
+    statement: HIGH; Windows-only command injection. DEV/BUILD ONLY (eslint, foreground-child, tests/playwright); Linux build
+  - id: GHSA-w3gc-668g-rf8f
+    purls:
+      - "pkg:npm/cross-spawn@7.0.6"
+    expired_at: 2027-01-31
+    statement: same advisory as CVE-2026-137197; HIGH; Windows-only command injection. DEV/BUILD ONLY (eslint, foreground-child, tests/playwright); Linux build
+  - id: CVE-2026-137198
+    purls:
+      - "pkg:npm/cross-spawn@7.0.6"
+    expired_at: 2027-01-31
+    statement: HIGH; Windows-only argument injection. DEV/BUILD ONLY (eslint, foreground-child, tests/playwright); Linux build
+  - id: GHSA-m6qr-m48x-3xhh
+    purls:
+      - "pkg:npm/cross-spawn@7.0.6"
+    expired_at: 2027-01-31
+    statement: same advisory as CVE-2026-137198; HIGH; Windows-only argument injection. DEV/BUILD ONLY (eslint, foreground-child, tests/playwright); Linux build
